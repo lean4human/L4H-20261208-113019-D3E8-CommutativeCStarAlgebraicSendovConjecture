@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-113019-D3E8-CommutativeCStarAlgebraicSendovConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a unital commutative complex $C^*$-algebra. Assume that its set $G(A)$ of invertible elements is dense in the norm topology. Write the closed unit disc centered at $c\\in A$ as\n\n$$\nD^*(c,1)=\\{z\\in A:(z-c)(z-c)^*\\le 1_A\\}.\n$$\n\nLet $n\\in\\mathbb{N}\\setminus\\{1\\}$ and take the monic polynomial in $A[z]$ given by\n\n$$\nP(z)=\\prod_{j=1}^{n}(z-a_j),\\qquad a_j\\in D^*(0,1).\n$$\n\nFor $n\\ge 2$, suppose its derivative splits over $A$ with roots $b_1,\\ldots,b_{n-1}\\in D^*(0,1)$, counted with multiplicity, so that\n\n$$\nP'(z)=n\\prod_{k=1}^{n-1}(z-b_k).\n$$\n\nSuppose also that for every $k$ there are positive elements $w_{k1},\\ldots,w_{kn}\\in A$ with\n\n$$\nb_k=\\sum_{j=1}^{n}w_{kj}a_j,\\qquad \\sum_{j=1}^{n}w_{kj}=1_A. \\tag{1}\n$$\n\nFor every $a_j$, must there exist $b\\in A$ with $P'(b)=0$ and $b\\in D^*(a_j,1)$?",
+          "title": "Commutative C*-algebraic Sendov conjecture (Conjecture 2.4)",
+          "value": "The conjecture asks for a single critical point in the algebra within unit distance of a chosen root. For algebras of continuous functions, this requires a continuous choice of scalar critical points with a uniform distance bound."
+        },
+        "zh": {
+          "statement": "设 $A$ 为有单位元的交换复 $C^*$-代数，且其可逆元集合 $G(A)$ 在范数拓扑下稠密。将以 $c\\in A$ 为中心的单位闭盘记作\n\n$$\nD^*(c,1)=\\{z\\in A:(z-c)(z-c)^*\\le 1_A\\}.\n$$\n\n取 $n\\in\\mathbb{N}\\setminus\\{1\\}$，考虑 $A[z]$ 中的首一多项式\n\n$$\nP(z)=\\prod_{j=1}^{n}(z-a_j),\\qquad a_j\\in D^*(0,1).\n$$\n\n当 $n\\ge 2$ 时，假设其导数在 $A$ 上分裂，因子对应的根（计重数）为 $b_1,\\ldots,b_{n-1}\\in D^*(0,1)$，满足\n\n$$\nP'(z)=n\\prod_{k=1}^{n-1}(z-b_k).\n$$\n\n另假设对每个 $k$ 都存在正元 $w_{k1},\\ldots,w_{kn}\\in A$，使得\n\n$$\nb_k=\\sum_{j=1}^{n}w_{kj}a_j,\\qquad \\sum_{j=1}^{n}w_{kj}=1_A. \\tag{1}\n$$\n\n对每个 $a_j$，是否都存在 $b\\in A$ 满足 $P'(b)=0$ 且 $b\\in D^*(a_j,1)$？",
+          "title": "交换 C*-代数上的 Sendov 猜想（猜想 2.4）",
+          "value": "猜想要求对给定的根，在同一代数中找到一个距它至多为一的临界点。在连续函数代数中，这要求连续地选择各点的标量临界点，并使距离一致有界于一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "arXiv:2203.06916v1, §2, p. 3, Conjecture 2.4 and Definition 2.3. See the opening paragraph of §2 and equation (1) on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Krishna formulated the commutative C*-algebraic conjecture. Theorem 2.6 establishes the degree-two case for unital C*-algebras and hence also for the commutative case.",
+        "revision": "11fae5f2e8cba3b5657391682e2b954ba43b8667",
+        "sha256": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6"
+      },
+      "state": "preparing",
+      "target_digest": "2205de689d77aae05a9d47ee7fbc2256524ef7ffbf347c840b0de6cb744d00f5"
+    }
+  }
 }
