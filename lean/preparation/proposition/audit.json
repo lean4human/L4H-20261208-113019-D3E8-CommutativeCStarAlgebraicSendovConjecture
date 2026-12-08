@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The carrier universe is explicit in the frozen assumptions.",
+      "clause": "algebra-and-invertibles",
+      "conclusion": "The resulting implication is over this same algebra for all subsequent data.",
+      "definitions": "IsUnit gives invertibility and Dense uses the topology determined by the C*-norm.",
+      "dependencies": "Mathlib provides the complex C*-algebra, order and density interfaces.",
+      "hypotheses": "The norm density hypothesis is imposed on the whole algebra.",
+      "nonvacuity": "Both the scalars and the continuous functions on the chosen compact real interval supply examples. The latter's dense units were independently checked in the disproof.",
+      "quantifiers": "Every Type 0 unital commutative complex C*-algebra with its compatible order is quantified.",
+      "scope_and_credit": "Krishna's §2 opening paragraph and Conjecture 2.4 give the algebra and density hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes every boundary point.",
+      "clause": "closed-unit-disc",
+      "conclusion": "The same predicate is used at center zero and at each specified root.",
+      "definitions": "The right side is the algebra's unit in the C*-order.",
+      "dependencies": "Star and StarOrderedRing give involution and the positive cone.",
+      "hypotheses": "The specialization of the bound √r at radius r = 1 is exactly 1.",
+      "nonvacuity": "The center is in its own unit disc and the functions ±1 lie on the boundary of the disc at zero.",
+      "quantifiers": "The disc definition applies to arbitrary centers and members in the algebra.",
+      "scope_and_credit": "This is Definition 2.3 of arXiv:2203.06916v1 at radius one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots are allowed. At n = 0 the product is 1 and there is no root index to test.",
+      "clause": "monic-product",
+      "conclusion": "The derivative and conclusion refer to this exact polynomial.",
+      "definitions": "The finite product of linear factors forms the monic polynomial. Lean uses zero-based indices for the paper's list.",
+      "dependencies": "Mathlib implements the polynomial ring, constant embedding and formal derivative.",
+      "hypotheses": "The target separately requires sendovUnitDisc 0 (a j) for every index j.",
+      "nonvacuity": "The interval-algebra cubic supplies three roots in the unit disc.",
+      "quantifiers": "All natural n other than 1 and all Fin n families of roots are quantified.",
+      "scope_and_credit": "Conjecture 2.4 specifies the factorization and excludes degree one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity is explicit. At n = 0 the polynomial equality is 0 = 0 and the indexed condition is vacuous.",
+      "clause": "derivative-factors",
+      "conclusion": "The factorization ensures all listed b_k are derivative zeros.",
+      "definitions": "The polynomial derivative gives the norm difference-quotient derivative from Definition 2.1. Subtract the two evaluations, telescope the products and cancel the invertible increment. The remaining mixed products converge to the sum of products with one factor omitted.",
+      "dependencies": "Only polynomial operations over the commutative coefficient ring are needed for the formal split identity.",
+      "hypotheses": "The manuscript spells out the fully split interpretation of the listed n−1 roots, with leading coefficient n, and places each in the unit disc.",
+      "nonvacuity": "The cubic splits into two distinct continuous real branches. Its factorization also supplies distinct individual zeros if the paper's wording is read that way.",
+      "quantifiers": "The target quantifies over all indexed families of the specified length.",
+      "scope_and_credit": "Conjecture 2.4 lists the derivative roots, and Definition 2.1 and the first equation in the proof of Theorem 2.2 identify the derivative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are allowed by the positive cone convention.",
+      "clause": "positive-weights",
+      "conclusion": "The condition is imposed for every listed derivative root.",
+      "definitions": "Positivity in the C*-order means 0 ≤ w. The weighted sum multiplies by the weights on the left.",
+      "dependencies": "Finite sums, multiplication and the star order express equation (1).",
+      "hypotheses": "The weights sum to the unit and their weighted sum of roots is b_k.",
+      "nonvacuity": "The cubic supplies weights 1/20 and (19/20 ± (b_k − a₁/20))/2, all strictly positive pointwise.",
+      "quantifiers": "Each derivative root has its own existential family of n weights.",
+      "scope_and_credit": "Equation (1) and the positive-elements clause of Theorem 2.2 are used as hypotheses by Conjecture 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion is vacuous at degree zero and includes distance exactly one.",
+      "clause": "critical-root-near-each-root",
+      "conclusion": "One algebra element must satisfy both the root condition and the unit-disc condition for the selected index.",
+      "definitions": "Polynomial.eval tests the derivative-zero condition. The disc is centered at that indexed root.",
+      "dependencies": "This uses only the formal derivative, polynomial evaluation and the same unit-disc predicate.",
+      "hypotheses": "All the preceding hypotheses apply to the implication.",
+      "nonvacuity": "The independently compiled cubic demonstrates that the conclusion can fail for the moving root even when every listed hypothesis holds.",
+      "quantifiers": "For each input root index there is an existentially quantified candidate in the same algebra.",
+      "scope_and_credit": "This is the conclusion of Krishna's Conjecture 2.4. The paper credits and proves degree two in Theorem 2.6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "985dc68d5faec6cd4b20e6ee33ccfe126229b15d5de3eb463138da9e1369f6e9",
+  "repository": "lean4human/L4H-20261208-113019-D3E8-CommutativeCStarAlgebraicSendovConjecture",
+  "reviewer_operation": "site-review-AsaE4jfNygNP9gD5D7EvW5zDoSCM-_ZRNK8hnCQGIHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full arXiv:2203.06916v1, the frozen manuscript and Target.lean. The source's definition of derivative, its ambient algebra, the dense invertible group, degree restriction, original factors, disc assignments, listed derivative roots, equation (1) and conclusion are all accounted for. Theorem 2.2 supplies the weight representation cited by the conjecture. Its separate invertibility hypothesis serves that theorem's construction. The paper's degree-two proof is credited as such, and the scalar and arbitrary-algebra formulations retain their separate scopes.",
+  "source_digest": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6",
+  "target_id": "proposition"
+}

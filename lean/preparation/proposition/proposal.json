@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a unital commutative complex $C^*$-algebra. Assume that its set $G(A)$ of invertible elements is dense in the norm topology.",
+      "id": "algebra-and-invertibles",
+      "lean_fragment": "∀ (A : Type) [CommCStarAlgebra A] [PartialOrder A] [StarOrderedRing A],\n    Dense {z : A | IsUnit z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D^*(c,1)=\\{z\\in A:(z-c)(z-c)^*\\le 1_A\\}.",
+      "id": "closed-unit-disc",
+      "lean_fragment": "(z - a) * star (z - a) ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(z)=\\prod_{j=1}^{n}(z-a_j),\\qquad a_j\\in D^*(0,1).",
+      "id": "monic-product",
+      "lean_fragment": "sendovPolynomial {A : Type} [CommRing A] {n : ℕ} (a : Fin n → A) : A[X] :=\n  ∏ j, (X - C (a j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 2$, suppose its derivative splits over $A$ with roots $b_1,\\ldots,b_{n-1}\\in D^*(0,1)$, counted with multiplicity, so that",
+      "id": "derivative-factors",
+      "lean_fragment": "∀ (b : Fin (n - 1) → A),\n        (sendovPolynomial a).derivative = C (n : A) * sendovPolynomial b →\n        (∀ k, sendovUnitDisc 0 (b k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose also that for every $k$ there are positive elements $w_{k1},\\ldots,w_{kn}\\in A$ with",
+      "id": "positive-weights",
+      "lean_fragment": "(∀ k, ∃ w : Fin n → A, (∀ j, 0 ≤ w j) ∧\n          (∑ j, w j) = 1 ∧ (∑ j, w j * a j) = b k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $a_j$, must there exist $b\\in A$ with $P'(b)=0$ and $b\\in D^*(a_j,1)$?",
+      "id": "critical-root-near-each-root",
+      "lean_fragment": "∀ j, ∃ z : A, (sendovPolynomial a).derivative.eval z = 0 ∧\n          sendovUnitDisc (a j) z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11fae5f2e8cba3b5657391682e2b954ba43b8667",
+  "reading": {
+    "en": {
+      "contribution": "The statement records the norm-dense unit group, the C*-order discs, the split derivative with roots in the unit disc and the separate positive-weight representation for each derivative root. The frozen proposition asks for a nearby derivative zero for each original root.",
+      "credit": "K. Mahesh Krishna formulated Conjecture 2.4 in arXiv:2203.06916v1 (2022). His Theorem 2.6 proves the quadratic case. Section 1 attributes the classical scalar conjecture to Sendov.",
+      "motivation": "The conjecture extends Sendov's root-to-critical-point distance bound to commutative C*-algebras. In continuous-function algebras, finding a critical point requires a continuous choice of scalar critical points that stays within unit distance.",
+      "statement": "Let $A$ be a unital commutative complex $C^*$-algebra. Assume that its set $G(A)$ of invertible elements is dense in the norm topology. Write the closed unit disc centered at $c\\in A$ as\n\n$$\nD^*(c,1)=\\{z\\in A:(z-c)(z-c)^*\\le 1_A\\}.\n$$\n\nLet $n\\in\\mathbb{N}\\setminus\\{1\\}$ and take the monic polynomial in $A[z]$ given by\n\n$$\nP(z)=\\prod_{j=1}^{n}(z-a_j),\\qquad a_j\\in D^*(0,1).\n$$\n\nFor $n\\ge 2$, suppose its derivative splits over $A$ with roots $b_1,\\ldots,b_{n-1}\\in D^*(0,1)$, counted with multiplicity, so that\n\n$$\nP'(z)=n\\prod_{k=1}^{n-1}(z-b_k).\n$$\n\nSuppose also that for every $k$ there are positive elements $w_{k1},\\ldots,w_{kn}\\in A$ with\n\n$$\nb_k=\\sum_{j=1}^{n}w_{kj}a_j,\\qquad \\sum_{j=1}^{n}w_{kj}=1_A. \\tag{1}\n$$\n\nFor every $a_j$, must there exist $b\\in A$ with $P'(b)=0$ and $b\\in D^*(a_j,1)$?",
+      "title": "Commutative C*-algebraic Sendov conjecture (Conjecture 2.4)"
+    },
+    "zh": {
+      "contribution": "题面保留可逆元的范数稠密性、C* 正序闭盘、导数在单位闭盘内的分裂和每个导数根各自的正权重表示。冻结命题要求每个原根附近存在一个导数零点。",
+      "credit": "K. Mahesh Krishna 在 arXiv:2203.06916v1（2022）提出猜想 2.4，并在定理 2.6 证明二次情形。第 1 节将经典标量猜想归于 Sendov。",
+      "motivation": "该猜想把 Sendov 猜想中的根与临界点的距离界推广到交换 C* 代数。在连续函数代数中，临界点对应标量临界点的连续选择，且要满足一致的单位距离界。",
+      "statement": "设 $A$ 为有单位元的交换复 $C^*$-代数，且其可逆元集合 $G(A)$ 在范数拓扑下稠密。将以 $c\\in A$ 为中心的单位闭盘记作\n\n$$\nD^*(c,1)=\\{z\\in A:(z-c)(z-c)^*\\le 1_A\\}.\n$$\n\n取 $n\\in\\mathbb{N}\\setminus\\{1\\}$，考虑 $A[z]$ 中的首一多项式\n\n$$\nP(z)=\\prod_{j=1}^{n}(z-a_j),\\qquad a_j\\in D^*(0,1).\n$$\n\n当 $n\\ge 2$ 时，假设其导数在 $A$ 上分裂，因子对应的根（计重数）为 $b_1,\\ldots,b_{n-1}\\in D^*(0,1)$，满足\n\n$$\nP'(z)=n\\prod_{k=1}^{n-1}(z-b_k).\n$$\n\n另假设对每个 $k$ 都存在正元 $w_{k1},\\ldots,w_{kn}\\in A$，使得\n\n$$\nb_k=\\sum_{j=1}^{n}w_{kj}a_j,\\qquad \\sum_{j=1}^{n}w_{kj}=1_A. \\tag{1}\n$$\n\n对每个 $a_j$，是否都存在 $b\\in A$ 满足 $P'(b)=0$ 且 $b\\in D^*(a_j,1)$？",
+      "title": "交换 C*-代数上的 Sendov 猜想（猜想 2.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-113019-D3E8-CommutativeCStarAlgebraicSendovConjecture",
+  "review_scope": {
+    "boundary_cases": "Degree one is excluded. At degree zero the derivative factorization is 0 = 0 and the conclusion is vacuous. Disc boundaries and zero weights are included.",
+    "correspondence": {
+      "conclusion": "Each indexed original root must have a derivative zero in the same algebra and in the unit disc centered at that root.",
+      "correspondence": "The exact Lean fragments account for the six anchored manuscript clauses. The English and Chinese publication fields agree mathematically. The manuscript states the multiplicity interpretation of the listed n−1 roots explicitly. The independently compiled disproof meets that interpretation and the interpretation requiring distinct listed zeros.",
+      "definitions": "The statement specializes Definition 2.3 to radius one. For the split polynomial, Definition 2.1 agrees with evaluation of the formal derivative by telescoping the difference of products along invertible increments.",
+      "hypotheses": "The frozen target includes commutativity, a unit and dense invertibles, the monic product with roots in the unit disc, a complete derivative factorization with all roots in the unit disc, and one positive unit-sum weight family per derivative root.",
+      "reviewer": "site-review-AsaE4jfNygNP9gD5D7EvW5zDoSCM-_ZRNK8hnCQGIHk",
+      "scope": "Conjecture 2.4 concerns commutative algebras with dense units. Conjecture 1.1 is the cited classical scalar problem. Conjecture 2.5 concerns arbitrary unital C*-algebras using the ordered omitted-factor derivative. Theorem 2.6 proves the quadratic case.",
+      "source_statement": "K. Mahesh Krishna, arXiv:2203.06916v1, §2, p. 3, Conjecture 2.4 and Definition 2.3, with §2 opening and equation (1) on p. 2. The manuscript matches the original publication request."
+    },
+    "dependencies": "The byte-identical Git target and disproof compiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and eight matching transitive package pins. Their axiom closures consist of propext, Classical.choice and Quot.sound.",
+    "domains": "Unital commutative complex C*-algebras in Type 0, with their C*-order and norm topology. Indices run through Fin n and Fin (n − 1).",
+    "nonvacuity": "The independently compiled cubic over complex continuous functions on [2/5, 5/6] satisfies all the hypotheses. Its two separated derivative branches force opposite signs at the endpoints for any root that stays near the moving original root, which contradicts continuity.",
+    "preparer": "site-publication-11fae5f2e8cba3b5657391682e2b954ba43b8667",
+    "reviewer": "site-review-AsaE4jfNygNP9gD5D7EvW5zDoSCM-_ZRNK8hnCQGIHk",
+    "source_sha256": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6",
+    "target_digest": "2205de689d77aae05a9d47ee7fbc2256524ef7ffbf347c840b0de6cb744d00f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2203.06916v1, §2, p. 3, Conjecture 2.4 and Definition 2.3. See the opening paragraph of §2 and equation (1) on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Krishna formulated the commutative C*-algebraic conjecture. Theorem 2.6 establishes the degree-two case for unital C*-algebras and hence also for the commutative case.",
+    "revision": "11fae5f2e8cba3b5657391682e2b954ba43b8667",
+    "sha256": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6"
+  },
+  "source_digest": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6",
+  "sources": {
+    "README.md": {
+      "sha256": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Algebra.Order.Star.Basic\nimport Mathlib.Algebra.Polynomial.Derivative\n\nopen Polynomial\n\ndef sendovUnitDisc {A : Type} [CommCStarAlgebra A] [PartialOrder A]\n    (a z : A) : Prop :=\n  (z - a) * star (z - a) ≤ 1\n\nnoncomputable def sendovPolynomial {A : Type} [CommRing A] {n : ℕ} (a : Fin n → A) : A[X] :=\n  ∏ j, (X - C (a j))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [CommCStarAlgebra A] [PartialOrder A] [StarOrderedRing A],\n    Dense {z : A | IsUnit z} →\n    ∀ (n : ℕ), n ≠ 1 → ∀ (a : Fin n → A),\n      (∀ j, sendovUnitDisc 0 (a j)) →\n      ∀ (b : Fin (n - 1) → A),\n        (sendovPolynomial a).derivative = C (n : A) * sendovPolynomial b →\n        (∀ k, sendovUnitDisc 0 (b k)) →\n        (∀ k, ∃ w : Fin n → A, (∀ j, 0 ≤ w j) ∧\n          (∑ j, w j) = 1 ∧ (∑ j, w j * a j) = b k) →\n        ∀ j, ∃ z : A, (sendovPolynomial a).derivative.eval z = 0 ∧\n          sendovUnitDisc (a j) z\n",
+    "state": "preparing",
+    "target_digest": "2205de689d77aae05a9d47ee7fbc2256524ef7ffbf347c840b0de6cb744d00f5"
+  },
+  "target_id": "proposition"
+}
