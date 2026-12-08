@@ -24,6 +24,30 @@
           "value": "猜想要求对给定的根，在同一代数中找到一个距它至多为一的临界点。在连续函数代数中，这要求连续地选择各点的标量临界点，并使距离一致有界于一。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree one is excluded. At degree zero the derivative factorization is 0 = 0 and the conclusion is vacuous. Disc boundaries and zero weights are included.",
+        "correspondence": {
+          "conclusion": "Each indexed original root must have a derivative zero in the same algebra and in the unit disc centered at that root.",
+          "correspondence": "The exact Lean fragments account for the six anchored manuscript clauses. The English and Chinese publication fields agree mathematically. The manuscript states the multiplicity interpretation of the listed n−1 roots explicitly. The independently compiled disproof meets that interpretation and the interpretation requiring distinct listed zeros.",
+          "definitions": "The statement specializes Definition 2.3 to radius one. For the split polynomial, Definition 2.1 agrees with evaluation of the formal derivative by telescoping the difference of products along invertible increments.",
+          "hypotheses": "The frozen target includes commutativity, a unit and dense invertibles, the monic product with roots in the unit disc, a complete derivative factorization with all roots in the unit disc, and one positive unit-sum weight family per derivative root.",
+          "reviewer": "site-review-AsaE4jfNygNP9gD5D7EvW5zDoSCM-_ZRNK8hnCQGIHk",
+          "scope": "Conjecture 2.4 concerns commutative algebras with dense units. Conjecture 1.1 is the cited classical scalar problem. Conjecture 2.5 concerns arbitrary unital C*-algebras using the ordered omitted-factor derivative. Theorem 2.6 proves the quadratic case.",
+          "source_statement": "K. Mahesh Krishna, arXiv:2203.06916v1, §2, p. 3, Conjecture 2.4 and Definition 2.3, with §2 opening and equation (1) on p. 2. The manuscript matches the original publication request."
+        },
+        "dependencies": "The byte-identical Git target and disproof compiled in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and eight matching transitive package pins. Their axiom closures consist of propext, Classical.choice and Quot.sound.",
+        "domains": "Unital commutative complex C*-algebras in Type 0, with their C*-order and norm topology. Indices run through Fin n and Fin (n − 1).",
+        "evidence": {
+          "audit_sha256": "789ff6e2e23e7f1f3b92bdb02ddf764d951bbc51aeeeb7cf772d334352886209",
+          "owner_pull_request": 1,
+          "proposal_sha256": "985dc68d5faec6cd4b20e6ee33ccfe126229b15d5de3eb463138da9e1369f6e9"
+        },
+        "nonvacuity": "The independently compiled cubic over complex continuous functions on [2/5, 5/6] satisfies all the hypotheses. Its two separated derivative branches force opposite signs at the endpoints for any root that stays near the moving original root, which contradicts continuity.",
+        "preparer": "site-publication-11fae5f2e8cba3b5657391682e2b954ba43b8667",
+        "reviewer": "site-review-AsaE4jfNygNP9gD5D7EvW5zDoSCM-_ZRNK8hnCQGIHk",
+        "source_sha256": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6",
+        "target_digest": "2205de689d77aae05a9d47ee7fbc2256524ef7ffbf347c840b0de6cb744d00f5"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "11fae5f2e8cba3b5657391682e2b954ba43b8667",
         "sha256": "3c3385911c85fcc0677c41f6a744f241f2ceacf88a0f174c405599f228e20ee6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2205de689d77aae05a9d47ee7fbc2256524ef7ffbf347c840b0de6cb744d00f5"
     }
   }
